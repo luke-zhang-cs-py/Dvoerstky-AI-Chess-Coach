@@ -2,6 +2,8 @@
 
     pip install playwright pillow && playwright install chromium
     python tools/record_demo.py [out.gif]      # default: docs/demo.gif
+    DEMO_URL=https://luke-zhang-cs-py.github.io/Dvoerstky-AI-Chess-Coach/ python tools/record_demo.py
+                                               # the published page instead of the working tree's
 
 It imports the sample PGN (experiments/move_predictor/ermactually_games.pgn),
 moves the analysis window on the Strength tab, then plays a short sparring game
@@ -13,7 +15,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-APP = os.path.join(ROOT, "index.html")
+APP = os.environ.get("DEMO_URL") or "file:///" + os.path.join(ROOT, "index.html").replace("\\", "/")
 PGN = os.path.join(ROOT, "experiments", "move_predictor", "ermactually_games.pgn")
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "docs", "demo.gif")
 WIDTH = 960   # frames are scaled to this width
@@ -49,7 +51,7 @@ def graded(pg, n):
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={"width": 1280, "height": 1060})
-    pg.goto("file:///" + APP.replace("\\", "/")); pg.wait_for_timeout(500)
+    pg.goto(APP); pg.wait_for_timeout(500)
     pg.set_input_files("#importFile", PGN); pg.wait_for_timeout(2500)
     pg.evaluate("document.querySelector('#flash').classList.add('hidden')")
 

@@ -126,8 +126,9 @@ const defined = new Set([...css.matchAll(/(--[\w-]+)\s*:/g)].map(m => m[1]).conc
 const undefinedVars = [...new Set([...(css + html + ui).matchAll(/var\((--[\w-]+)/g)].map(m => m[1]))].filter(v => !defined.has(v));
 check('tokens: every var() the stylesheet, index.html and ui.js read is defined', !undefinedVars.length, show(undefinedVars));
 const spaces = Object.entries(rootTokens).filter(([k]) => /^--space-\d+$/.test(k));
-check('tokens: the spacing scale is --space-N = N quarter-rems',
-  spaces.length >= 5 && spaces.every(([k, v]) => parseFloat(v) === +k.split('-').pop() * .25 && /rem$/.test(v)), show(spaces));
+check('tokens: the spacing scale is --space-N = N quarter-rems, N even only (an 8px rhythm)',
+  spaces.length >= 5 && spaces.every(([k, v]) => parseFloat(v) === +k.split('-').pop() * .25 && /rem$/.test(v) && +k.split('-').pop() % 2 === 0),
+  show(spaces));
 
 // ---------------------------------------------------------------- js/theme.js, on a stand-in document
 function page(cls) {

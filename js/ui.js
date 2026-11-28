@@ -558,17 +558,17 @@
     h.push('</div>');
     h.push(titledSheet());
 
-    h.push('<div class="grid2" style="margin-top:1.1rem">');
+    h.push('<div class="grid2">');
     h.push('<div class="sheet"><h3>What the mistakes have in common</h3><div class="tablewrap">' + motifTable(p) + '</div></div>');
     h.push('<div class="sheet"><h3>Openings by result and leakage</h3><div class="tablewrap">' + openingTable(p) + '</div></div>');
     h.push('</div>');
 
-    h.push('<div class="sheet" style="margin-top:1.1rem"><h3>Opening tree — how the positions you reach tend to evolve</h3>' +
+    h.push('<div class="sheet"><h3>Opening tree — how the positions you reach tend to evolve</h3>' +
       '<p class="tiny soft">Move-by-move, both colours. Score is your result from that point on; the cp figure is the average evaluation swing over your next ten moves from there — the number that finds a structure you keep entering and then misplaying, as opposed to a bad opening move itself.</p>' +
       openingTree(p) + '</div>');
-    h.push('<div class="sheet" style="margin-top:1.1rem"><h3>Trajectory towards 2200</h3>' + trajectoryCard() + '</div>');
-    h.push('<div class="sheet" style="margin-top:1.1rem"><h3>Where in the game it goes wrong</h3>' + timingChart(p) + '</div>');
-    h.push('<div class="sheet" style="margin-top:1.1rem"><h3>Your ten most expensive moves</h3><div class="tablewrap">' + worstTable(p) + '</div></div>');
+    h.push('<div class="sheet"><h3>Trajectory towards 2200</h3>' + trajectoryCard() + '</div>');
+    h.push('<div class="sheet"><h3>Where in the game it goes wrong</h3>' + timingChart(p) + '</div>');
+    h.push('<div class="sheet"><h3>Your ten most expensive moves</h3><div class="tablewrap">' + worstTable(p) + '</div></div>');
     host.innerHTML = h.join('');
     $$('[data-jump]', host).forEach(function (b) {
       b.addEventListener('click', function () { openErrorInDrill(b.dataset.jump); });
@@ -621,7 +621,7 @@
   }
 
   function titledSheet() {
-    return '<div class="sheet" style="margin-top:1.1rem" id="titledSheet"><h3>Compared with titled players</h3>' +
+    return '<div class="sheet" id="titledSheet"><h3>Compared with titled players</h3>' +
       '<p class="tiny soft">Well-known CMs, FMs, IMs and GMs on Lichess, on the same scale as your own Lichess ratings. Choose who to show, and one speed or all of them.</p>' +
       '<div id="titledBody"></div></div>';
   }
@@ -810,7 +810,7 @@
       h += '<tr><td>' + k + '</td><td class="num">' + x.acplInPhase + '</td><td class="num">' + x.errors + '</td>' +
         '<td><span class="bar ' + (x.acplInPhase === max ? 'red' : '') + '" style="width:' + Math.round(x.acplInPhase / max * 100) + '%"></span></td></tr>';
     });
-    h += '</tbody></table><p class="tiny soft" style="margin-top:.5rem">Centipawns lost per move you made in that phase, so the phases are comparable even though they differ in length.</p></div>';
+    h += '</tbody></table><p class="tiny soft" style="margin-top:var(--space-2)">Centipawns lost per move you made in that phase, so the phases are comparable even though they differ in length.</p></div>';
     return h;
   }
 
@@ -823,7 +823,7 @@
       row('Mistakes', p.counts.mistakes) +
       row('Games analysed', p.counts.analysed + ' of ' + p.counts.games) +
       '</tbody></table>' +
-      (c.pressureRate > 25 ? '<p class="tiny" style="color:var(--color-danger);margin-top:.5rem">More than a quarter of your errors arrive with under fifteen percent of the clock. That is a time-management problem wearing a tactics costume.</p>' : '') +
+      (c.pressureRate > 25 ? '<p class="tiny" style="color:var(--color-danger);margin-top:var(--space-2)">More than a quarter of your errors arrive with under fifteen percent of the clock. That is a time-management problem wearing a tactics costume.</p>' : '') +
       '</div>';
   }
 
@@ -1273,7 +1273,7 @@
     $('#sparAdvice').innerHTML =
       '<div class="sides">' + col('white', 'White') + col('black', 'Black') + '</div>' +
       '<div class="evalbar" title="white advantage"><i style="width:' + pct + '%"></i></div>' +
-      '<p class="tiny soft" style="margin-top:.5rem">Sharpness ' + adv.complexity + '/100. ' +
+      '<p class="tiny soft" style="margin-top:var(--space-2)">Sharpness ' + adv.complexity + '/100. ' +
       (adv.onlyMove ? '<b>' + esc(adv.onlyMove) + '</b> looks like the only move. ' : '') +
       (adv.threatNote ? esc(adv.threatNote) : '') + '</p>';
   }
@@ -1286,7 +1286,7 @@
     var due = Training.dueCards(all);
     var motifs = {};
     all.forEach(function (c) { c.meta.motifs.forEach(function (m) { motifs[m] = (motifs[m] || 0) + 1; }); });
-    var h = '<div class="row" style="margin-bottom:.8rem">' +
+    var h = '<div class="row" style="margin-bottom:var(--space-4)">' +
       '<button class="primary" data-start="due">Start today\'s recall (' + due.length + ')</button>' +
       '<button data-start="all">Everything (' + all.length + ')</button>' +
       '<select id="drillMotif"><option value="">Filter by pattern</option>' +
@@ -1606,10 +1606,10 @@
 
     var todayKey = Training.dateKey(new Date());
     var h = '<div class="grid2 cal-layout">';
-    h += '<div><div class="row" style="margin-bottom:.5rem"><h3 style="margin:0">Next four weeks</h3>' +
+    h += '<div><div class="row" style="margin-bottom:var(--space-2)"><h3 style="margin:0">Next four weeks</h3>' +
       '<span style="flex:1"></span><button id="icsBtn">Download .ics</button></div><div class="calgrid">';
     ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(function (d) {
-      h += '<div class="tiny soft" style="text-align:center">' + d + '</div>';
+      h += '<div class="tiny soft">' + d + '</div>';
     });
     plans.forEach(function (p) {
       var done = S.completed[p.date];
@@ -1774,8 +1774,8 @@
 
   function renderFeedback(entry) {
     var s = entry.score;
-    var h = '<div class="sheet" style="margin-top:.6rem">';
-    h += '<div class="row tiny mono" style="gap:1rem;margin-bottom:.4rem">' +
+    var h = '<div class="sheet" style="margin-top:var(--space-2)">';
+    h += '<div class="row tiny mono" style="gap:var(--space-4);margin-bottom:var(--space-2)">' +
       '<span>concrete ' + s.concreteness + '</span><span>candidates ' + s.candidates + '</span>' +
       '<span>opponent ' + s.opponentAwareness + '</span><span>evaluation ' + s.evaluation + '</span>' +
       '<span>' + s.lines + ' variations</span></div>';
@@ -1798,10 +1798,10 @@
     var summary = Coach.summarizeGame(r.game, r.transcript, S.allErrors, S.profile);
     var h = '<div class="sheet"><h3>Session summary</h3>';
     summary.narrative.forEach(function (n) { h += '<p>' + esc(n) + '</p>'; });
-    h += '<h4 style="margin-top:.9rem">Homework</h4><ul>';
+    h += '<h4 style="margin-top:var(--space-4)">Homework</h4><ul>';
     summary.homework.forEach(function (x) { h += '<li>' + esc(x) + '</li>'; });
     h += '</ul>';
-    h += '<div class="row" style="margin-top:.8rem"><button id="llmBtn">Ask the coach for a written verdict</button>' +
+    h += '<div class="row" style="margin-top:var(--space-4)"><button id="llmBtn">Ask the coach for a written verdict</button>' +
       '<button id="revRestart">Review another game</button></div>';
     h += '<div id="llmOut"></div></div>';
     $('#revPrompt').innerHTML = '<h3>Game complete.</h3>';
@@ -1817,14 +1817,14 @@
     var prompt = Coach.buildPrompt(r.game, r.transcript, summary, S.profile);
     var out = $('#llmOut');
     if (!S.settings.apiKey) {
-      out.innerHTML = '<div class="notice warn" style="margin-top:.7rem">No API key set, so here is the prompt instead. Paste it into any assistant.' +
-        '<textarea rows="10" style="margin-top:.5rem">' + esc(prompt) + '</textarea></div>';
+      out.innerHTML = '<div class="notice warn" style="margin-top:var(--space-2)">No API key set, so here is the prompt instead. Paste it into any assistant.' +
+        '<textarea rows="10" style="margin-top:var(--space-2)">' + esc(prompt) + '</textarea></div>';
       return;
     }
     out.innerHTML = '<p class="tiny soft"><span class="spin"></span> Writing.</p>';
     Coach.callLLM(prompt, { apiKey: S.settings.apiKey, model: S.settings.model })
       .then(function (text) {
-        out.innerHTML = '<div class="notice" style="margin-top:.7rem;white-space:pre-wrap">' + esc(text) + '</div>';
+        out.innerHTML = '<div class="notice" style="margin-top:var(--space-2);white-space:pre-wrap">' + esc(text) + '</div>';
       })
       .catch(function (e) { out.innerHTML = '<div class="notice bad">' + esc(e.message) + '</div>'; });
   }
@@ -1873,7 +1873,7 @@
         return esc(o.name) + ' as ' + (o.color === 'w' ? 'White' : 'Black') + ' (' + o.scorePct + '%)'; }).join('; ') + '.</p>';
     }
     if (p.clock.pressureRate > 25) h += '<p>' + p.clock.pressureRate + '% of their errors come with under fifteen percent of the clock left.</p>';
-    h += '<h4 style="margin-top:.8rem">What this player should work on</h4><ol>';
+    h += '<h4 style="margin-top:var(--space-4)">What this player should work on</h4><ol>';
     if (top[0]) h += '<li>Pattern work on ' + esc(top[0].motif) + ', which alone has cost ' + Math.round(top[0].cpLost / 100) + ' pawns.</li>';
     h += '<li>Concentrate calculation training in the ' + worstPhase + ', where the loss per move is highest.</li>';
     if (p.clock.pressureRate > 25) h += '<li>Clock discipline before anything else; a third of the damage is self-inflicted by the clock.</li>';
