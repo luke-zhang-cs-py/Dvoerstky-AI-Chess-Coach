@@ -136,6 +136,15 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     check('analysis: king in front of the queen is a skewer, not a pin',
           motifs.indexOf('skewer') > -1 && motifs.indexOf('pin') < 0, motifs.join());
   }
+  {
+    // d4 walks the pawn into the knight's attack with nothing defending it: a pawn given. The test for a
+    // quiet move read `best.captured == null`, but a move's captured is 0, never null, so a quiet pawn move
+    // was never looked at (a piece's passed through the value comparison instead).
+    const given = Analysis.classifyMotifs('4k3/8/4n3/8/8/3P4/8/4K3 w - - 0 1', 'Ke2', 'd4', { cpLoss: 200 });
+    const held = Analysis.classifyMotifs('4k3/8/4n3/8/8/3PK3/8/8 w - - 0 1', 'Ke2', 'd4', { cpLoss: 200 });
+    check('analysis: a quiet pawn push into an attack, undefended, is a sacrifice; defended, it is not',
+          given.indexOf('sacrifice / deflection') > -1 && held.indexOf('sacrifice / deflection') < 0, given.join() + ' | ' + held.join());
+  }
 
   // ---------------------------------------------------------------- sparring
   {

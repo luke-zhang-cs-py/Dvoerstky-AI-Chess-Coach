@@ -543,7 +543,7 @@
       g.undoMove();
     }
     var spread = 0;
-    if (ms && ms.length > 2) spread = Math.min(COMPLEXITY_SPREAD_CAP, Math.abs(ms[0].score - ms[Math.min(3, ms.length - 1)].score));
+    if (ms.length > 2) spread = Math.min(COMPLEXITY_SPREAD_CAP, Math.abs(ms[0].score - ms[Math.min(3, ms.length - 1)].score));
     return Math.min(COMPLEXITY_MAX, Math.round(legal.length * COMPLEXITY_LEGAL_WEIGHT + captures * COMPLEXITY_CAPTURE_WEIGHT + checks * COMPLEXITY_CHECK_WEIGHT + spread / COMPLEXITY_SPREAD_DIVISOR));
   };
 
@@ -555,6 +555,7 @@
   };
 
   Engine.MG_VAL = MG_VAL;
+  Engine.MATE_SCORE = MATE_SCORE;   // a position already mated, with no moves left in it (Sparring.cpDisplay)
   root.Engine = Engine;
   if (typeof module !== 'undefined' && module.exports) module.exports = Engine;
 })(typeof window !== 'undefined' ? window : globalThis);

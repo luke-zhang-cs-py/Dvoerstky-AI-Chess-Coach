@@ -206,9 +206,8 @@
   // cp is from whichever side's point of view the caller wants shown.
   // The full mate score, with no moves left in it, is a position already mated
   // (Stockfish's "score mate 0"): the game is over, so it reads as the result.
-  var MATED = 30000;
   function cpDisplay(cp) {
-    if (Math.abs(cp) >= MATED) return cp > 0 ? '1-0' : '0-1';
+    if (Math.abs(cp) >= Engine.MATE_SCORE) return cp > 0 ? '1-0' : '0-1';
     var mate = Engine.mateIn(cp);
     if (mate !== null) return (mate > 0 ? '#' : '-#') + Math.abs(mate);
     var v = cp / 100;

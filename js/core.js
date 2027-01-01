@@ -32,18 +32,11 @@
   ROOK_HOME[BLACK] = { k: 7, q: 0 };
 
   function Chess(fen) {
-    this.board = new Int8Array(128);
-    this.kings = { 8: -1, 16: -1 };
-    this.turn = WHITE;
-    this.castling = { 8: 0, 16: 0 };
-    this.ep = -1;
-    this.halfmoves = 0;
-    this.movenumber = 1;
-    this.history = [];
-    this.load(fen || Chess.START);
+    this.load(fen || Chess.START);   // load() starts with clear(), which sets every field
   }
   Chess.START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
+  // The empty board: every field a position has, in one place.
   Chess.prototype.clear = function () {
     this.board = new Int8Array(128);
     this.kings = { 8: -1, 16: -1 };

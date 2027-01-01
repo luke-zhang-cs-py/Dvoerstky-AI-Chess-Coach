@@ -389,6 +389,10 @@ at 100, 251.9 ms at 250); most had none.
 position, with the native Stockfish 19: with `--quick`, the same verdict on 9 of 11 moves (81%), and
 every endgame claim holds.
 
+Coverage on 1 January 2027, after the maintenance pass (a constructor that repeated `clear()`, dead
+checks and a duplicated mate score removed; two new checks): all 4,967 lines, 737 functions, 4,416
+statements, 3,548 branches and 3,034 V8 blocks, in CI's coverage job on Node 22.
+
 Coverage on 24 November 2026, with `js/theme.js` (the page theme) added: all 4,974 lines, 737
 functions, 4,423 statements, 3,559 branches and 3,034 V8 blocks; `theme.js` is reached from both
 sides, its storage-blocked paths by `test/theme.js` in Node and the rest by the page in Chromium.

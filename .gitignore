@@ -4,3 +4,4 @@ dist/
 .tools/
 .coverage
 .coverage.*
+.venv/
