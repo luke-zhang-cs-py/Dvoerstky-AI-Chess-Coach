@@ -555,6 +555,7 @@
   };
 
   Engine.MG_VAL = MG_VAL;
+  Engine.MATE_SCORE = MATE_SCORE;   // a position already mated, with no moves left in it (Sparring.cpDisplay)
   root.Engine = Engine;
   if (typeof module !== 'undefined' && module.exports) module.exports = Engine;
 })(typeof window !== 'undefined' ? window : globalThis);
