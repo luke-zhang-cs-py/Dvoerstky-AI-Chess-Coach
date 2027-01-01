@@ -1147,6 +1147,21 @@ with sync_playwright() as p:
     check("backup: a file that starts like JSON but is not is refused, saying so", "That JSON did not parse." in broken, broken)
     c2.close()
 
+    # A backup's moves are SAN text, replayed by the rules. An object in a move's place was played as it stood, unchecked:
+    # this one takes the black king, the restore then threw on the kingless position and said the file did not parse
+    # (with the games already saved). An eval that is not a number was NaN, which the save wrote as null.
+    taken = {"from": 100, "to": 4, "flags": 1, "piece": 2, "color": 8}
+    kingless = dict(blunder_game("kx1", 2), m=[[taken, 20, "", "", "", "", ""], ["e5", 20, "", "", "", "", ""], ["Nf3", 20, "", "", "", "", ""]])
+    noisy = dict(blunder_game("nx1", 3), m=[["e4", "x", "", "", "", "", ""], ["e5", 30, "", "", "", "", ""]])
+    c2, p2 = fresh({})
+    p2.set_input_files("#importFile", write_tmp("object-move.json", json.dumps({"games": [kingless, noisy]}))); p2.wait_for_timeout(800)
+    said = p2.inner_text("#flash").strip()
+    kept = {g["id"]: g["m"] for g in stored(p2, "games", [])}
+    check("backup: a move that is not SAN text is not played, and an eval that is not a number is no eval",
+          said == "Backup restored." and kept.get("kx1") == [] and [r[1] for r in kept.get("nx1", [])] == ["", 30],
+          "%s | %s" % (said[:40], json.dumps(kept)[:120]))
+    c2.close()
+
     # PGN import: games that name no player are read as White's, and the notice says how many.
     c2, p2 = fresh({})
     p2.set_input_files("#importFile", write_tmp("nameless.pgn", "1. e4 e5 2. Nf3 *\n\n1. d4 d5 2. c4 *\n")); p2.wait_for_timeout(800)

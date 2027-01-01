@@ -188,15 +188,16 @@
       var g = startPosition(c.fen), moves = [];
       (Array.isArray(c.m) ? c.m : []).every(function (row, i) {
         var before = g.fen();
-        var mv = Array.isArray(row) && g.move(row[0]);
+        // Only SAN text is replayed by the rules: Chess.move() plays an object as it stands, unchecked.
+        var mv = Array.isArray(row) && typeof row[0] === 'string' && g.move(row[0]);
         if (!mv) return false;   // the rest of the game no longer follows from this position
         moves.push({
           san: mv.san, ply: i + 1, color: mv.color === Chess.WHITE ? 'w' : 'b',
           fenBefore: before, fenAfter: g.fen(),
-          evalAfter: row[1] === '' ? null : +row[1],
+          evalAfter: numOrNull(row[1]),   // '' (none), or a number: never NaN, which a save would turn into 0
           judgment: row[2] || null, serverBest: typeof row[3] === 'string' && row[3] ? row[3] : null,
-          clock: row[4] === '' ? null : +row[4], serverLine: row[5] || null,
-          mateAfter: row[6] == null || row[6] === '' ? null : +row[6]
+          clock: numOrNull(row[4]), serverLine: row[5] || null,
+          mateAfter: numOrNull(row[6])
         });
         return true;
       });
