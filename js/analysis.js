@@ -223,8 +223,9 @@
     if (trapped) tags.push('trapped piece');
     g.undoMove();
 
-    // sacrifice / deflection: best move gives material immediately yet wins
-    if (best.captured == null || VAL[Chess.SYM[best.piece]] > VAL[best.captured ? Chess.SYM[best.captured] : 'p'] + 50) {
+    // sacrifice / deflection: best move gives material immediately yet wins. A quiet move
+    // (captured is 0) can give whatever moved, a pawn too; a capture, only a piece worth more.
+    if (!best.captured || VAL[Chess.SYM[best.piece]] > VAL[Chess.SYM[best.captured]] + 50) {
       g.makeMove(best);
       var enPrise = g.attacked(colorBit(them), best.to) && !g.attacked(colorBit(mover), best.to);
       g.undoMove();
