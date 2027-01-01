@@ -336,12 +336,13 @@
 
   // RFC 5545 3.1: lines longer than 75 octets continue on the next line after
   // CRLF + one space. Counted in UTF-8 bytes, and never splitting a character.
+  var UTF8 = new TextEncoder();   // in place of unescape(encodeURIComponent(ch)): unescape is deprecated
   function foldICS(line) {
     var out = '', len = 0;
     for (var i = 0; i < line.length; i++) {
       var ch = line[i], code = line.charCodeAt(i);
       if (code >= 0xD800 && code <= 0xDBFF && i + 1 < line.length) ch += line[++i];   // keep surrogate pairs whole
-      var bytes = unescape(encodeURIComponent(ch)).length;
+      var bytes = UTF8.encode(ch).length;
       if (len + bytes > 75) { out += '\r\n '; len = 1; }
       out += ch; len += bytes;
     }
